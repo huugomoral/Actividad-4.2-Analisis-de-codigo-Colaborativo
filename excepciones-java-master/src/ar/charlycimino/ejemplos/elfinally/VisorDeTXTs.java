@@ -16,20 +16,14 @@ import java.util.logging.Logger;
  */
 public class VisorDeTXTs {
     public void mostrarTxt(String ruta) {
-        File elArchivo = new File(ruta); 
-        BufferedReader br = null;
-        try {
-            br = new BufferedReader(new FileReader(elArchivo));
-            System.out.println( br.readLine());
+        File elArchivo = new File(ruta);
+        try (BufferedReader br = new BufferedReader(new FileReader(elArchivo))) {
+            System.out.println(br.readLine());
         } catch (IOException e) {
-            System.out.println("Error de E/S: " + e.getMessage());
-            throw new RuntimeException("Error inesperado en el catch");
+            System.out.println("Error: " + e.getMessage());
         } finally {
-            try {
-                br.close();
-            } catch (IOException ex) {
-                System.out.println("No se pudo liberar el br");
-            }
+            System.out.println("Proceso de lectura finalizado.");
         }
+
     }
 }
